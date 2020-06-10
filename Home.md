@@ -1,3 +1,3 @@
 # Welcome to the scw.lib.js wiki!
-This site is a work in progress but will eventually include wiki articles on the functions of scw.lib.js.
+[Countdowns and Count-ups](Countdowns-and-Count-ups)
 
