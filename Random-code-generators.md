@@ -13,4 +13,4 @@ The `gen_no(a, b, c)` function is unique from the others as it has a different s
 `a` refers to the same thing as it does in the 3 with the same syntax,<br>
 `b` refers to the minimum number, and<br>
 `c` refers to the maximum number.
-### Note: `gen_no(a, b, c)` was only added in v3.2.0
+**Note: `gen_no(a, b, c)` was only added in v3.2.0**
