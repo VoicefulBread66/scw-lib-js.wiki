@@ -1,4 +1,5 @@
 # Random code generators in scw.lib.js
+**Important information: There was an issue with the 3 with the same syntax in v3.2.0 after a change was made. The change has been rolled back in v3.2.1-hotfix.**
 There are 4 random code generators in scw.lib.js.<br>
 ## The 3 with the same syntax as each other
 3 of them, namely `hex16(a)`, `hex64_16(a)` and `pswgen(a)` have the same syntax. However, their functionalities slightly differ.<br>
