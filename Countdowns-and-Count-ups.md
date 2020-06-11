@@ -10,4 +10,4 @@ The syntax for all of them is the same.<br>
 `c` refers to the mode which this function is in. Use `uf` for count-up, and `dt` for countdown. Defaults to `dt`<br>
 `d` refers to the unit of time used. Use `d` for decimal/metric time, and use `n` for normal time. Defaults to `n`.<br>
 
-So, for example, doing `cdww("A", "2000-01-01", "uf", "d")` would create a count-up from 1 January, 2000, in decimal time, in the element which has the ID of `A`.
+So, for example, doing `cdww("A", "2000-01-01T00:00+00:00", "uf", "d")` would create a count-up from 1 January, 2000, at 12am, with timezone being Universal Time Coordinated (UTC), in decimal time, in the element which has the ID of `A`.
