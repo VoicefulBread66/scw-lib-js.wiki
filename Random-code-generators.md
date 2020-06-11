@@ -7,6 +7,8 @@ There are 4 random code generators in scw.lib.js.<br>
 `pswgen(a)` is for generating 16 character long random passwords, with 12 random letters (each letter can be either lowercase or uppercase), 2 random special characters (i.e. !, @, #, etc.), and 2 random numbers.
 
 In all of these, `a` refers to the id of the element in which you want it displayed.
+
+So, for example, `hex16("A")` would create a 16 digit long hexadecimal code in the element which has the id of "A".
 ## Random number generator
 The `gen_no(a, b, c)` function is unique from the others as it has a different syntax.
 
