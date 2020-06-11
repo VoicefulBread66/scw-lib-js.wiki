@@ -8,11 +8,13 @@ There are 4 random code generators in scw.lib.js.<br>
 
 In all of these, `a` refers to the id of the element in which you want it displayed.
 
-So, for example, `hex16("A")` would create a 16 digit long hexadecimal code in the element which has the id of "A".
+So, for example, `hex16("A")` would create a 16 digit long hexadecimal code in the element which has the id of `A`.
 ## Random number generator
+**Note: `gen_no(a, b, c)` was only added in v3.2.0**<br>
 The `gen_no(a, b, c)` function is unique from the others as it has a different syntax.
 
 `a` refers to the same thing as it does in the 3 with the same syntax,<br>
-`b` refers to the minimum number, and<br>
-`c` refers to the maximum number.<br>
-**Note: `gen_no(a, b, c)` was only added in v3.2.0**
+`b` refers to the minimum number (defaults to 0), and<br>
+`c` refers to the maximum number (defaults to 1000).<br>
+
+So, for example, `gen_no("A", 0, 10000)` would generate a number between 0 and 10000 and display the result in the element of id `A`.
