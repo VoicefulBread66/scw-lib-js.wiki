@@ -1,5 +1,5 @@
 # Time to Decimal in scw.lib.js
-There are 3 of these functions, `time2dec(a,b)`, `time2dec_c(a,b,c)` and `timebtw(a,b,c,d,e)`.
+There are 2 functions for converting current time to decimal/metric time:<br> `time2dec(a, b)` and `time2dec_c(a,b,c)`
 ## `time2dec(a,b)`
 `time2dec(a,b)` outputs the current time, but in decimal/metric time form.
 `a` is the id of the element in which the result would display.<br>
