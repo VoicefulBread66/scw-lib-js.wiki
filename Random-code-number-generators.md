@@ -13,7 +13,7 @@ So, for example, `generate("A", "16_16")` would create a 16 digit long hexadecim
 **Note: `gen_no(a, b, c)` was only added in v3.2.0**<br>
 The `gen_no(a, b, c)` function is unique from the others as it has a different syntax.
 
-`a` refers to the same thing as it does in the 3 with the same syntax,<br>
+`a` refers to the same thing as it does in `generate(a, b)`,<br>
 `b` refers to the minimum number (defaults to 0), and<br>
 `c` refers to the maximum number (defaults to 1000).<br>
 
