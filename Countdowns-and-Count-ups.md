@@ -1,4 +1,6 @@
 # Countdowns and Count-ups in scw.lib.js
+**Important information: The syntax was changed in v3.3.0, however backwards compatibility is maintained (read: the old syntax still works). This article shows the new syntax.**
+
 There is 1 function in scw.lib.js relating to countdowns and count-ups, namely,
 `countdown (a, b, c, d, e)` which displays a countdown/count-up with #w #d #h #m #s, #d #h #m #s or #s.
 
