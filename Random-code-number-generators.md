@@ -3,10 +3,11 @@
 
 There is 1 random code generator function, and 1 random number generator function.<br>
 ## Random code generator
+**Note: The `"yt"` generator was only added in v3.4.0**<br>
 The random code generator function is `generate(a, b)`.<br>
 **Parameters**:
 - `a` refers to the element you want to run the program in
-- `b` refers to the type of random code generator. Use `"16_16"` for 16-digit long hexadecimal, `"64_16"` for 16-digit long base64 and `"psw"` for 16-digit long password generator. Defaults to `"16_16"`
+- `b` refers to the type of random code generator. Use `"16_16"` for 16-digit long hexadecimal, `"64_16"` for 16-digit long base64, `"yt"` for 11-digit long base64 using YouTube's base64 characters and `"psw"` for 16-digit long password generator. Defaults to `"16_16"`
 
 So, for example, `generate("A", "16_16")` would create a 16 digit long hexadecimal code in the element which has the id of `A`.
 ## Random number generator
