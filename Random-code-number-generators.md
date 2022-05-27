@@ -19,3 +19,25 @@ The `gen_no(a, b, c)` function is unique from the others as it has a different s
 `c` refers to the maximum number (defaults to 1000).<br>
 
 So, for example, `gen_no("A", 0, 10000)` would generate a number between 0 and 10000 and display the result in the element of id `A`.
+
+# Random code/number generator in scw-custom.lib.js
+The custom element used for this is `<scw-generator>`. It has to be closed with `</scw-generator>`. Functionality is the same as the relevant functions  in scw.lib.js, however, the `gen_no(a, b, c)` and `generate(a, b)` functions in scw.lib.js are merged into one element.
+
+## Random code generator
+To specify the mode, use the `mode` attribute. (defaults to `16_16`)
+- `mode="16_16"` generates a 16-digit long hexadecimal code
+- `mode="64_16"` generates a 64-digit long base64 code
+- `mode="psw"` generates a 16-digit long password
+- `mode="yt"` generates a random YT video ID. Note that most of these will not work as most of the possible video IDs have not yet been used.
+
+Adding the `button` attribute would add a button to the element to randomly generate another code.<br>
+The `button-text` attribute affects the text shown on the button. It defaults to `Generate!`<br>
+Adding the `line-break` attribute would put a `<br>` element in between the randomly generated element and the button.<br><br>
+Example: `<scw-generate mode="16_16" button line-break button-text="Generate a code"></scw-generate>`
+
+## Random number generator
+To use this mode, set the `mode` attribute to `number`.<br>
+The `min` attribute affects the minimum value of the random number generator. Defaults to `0`.<br>
+The `max` attribute affects the maximum value of the random number generator. Defaults to `1000`.<br>
+All other attributes in the random code generator can be used in the random number generator.<br><br>
+Example: `<scw-generate mode="number" min=0 max=1000 button line-break button-text="Generate a code"></scw-generate>`
