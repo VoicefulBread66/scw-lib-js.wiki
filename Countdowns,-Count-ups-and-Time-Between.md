@@ -26,7 +26,7 @@ The custom element used for this is `<scw-countdown>`. It is has to be closed wi
 
 ## Countdown and Count-up mode
 To specify the time you want to count-up or countdown to, use the `time` attribute. This currently defaults to Jan 1, 2023 in countdown mode, and Jan 1, 2022 in count-up mode.<br>
-Countdown mode is the default mode. If you want to use count-up mode, add the attribute `mode=uf` to the element.<br>
+Countdown mode is the default mode. If you want to use count-up mode, add the attribute `mode="uf"` to the element.<br>
 To use decimal time, add the attribute `decimal` to the element.<br>
 The `display` attribute affects whether the countdown is displayed in weeks `w`, days `d`, hours `h`, minutes `m`, or seconds `w`.<br>
 The `message` attribute affects what text will be displayed when the countdown is over/count-up has not started yet.<br><br>
