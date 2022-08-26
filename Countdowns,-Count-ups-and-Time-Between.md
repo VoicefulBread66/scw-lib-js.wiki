@@ -1,10 +1,12 @@
 # Countdowns and Count-ups in scw.lib.js
-**Important information: The syntax was changed in v3.3.0, v3.4.0, and v3.5.0, however backwards compatibility is maintained (read: the old syntax still works). This article shows the new syntax.**
+**Important information: The syntax was changed in v3.3.0 and v3.5.0, however backwards compatibility is maintained (read: the old syntax still works). This article shows the new syntax.**
 
 There is 1 function in scw.lib.js relating to countdowns and count-ups, namely,
 `countdown (a, b, c, d, e, f)` which displays a countdown/count-up with #w #d #h #m #s, #d #h #m #s or #s.
 
 ## Countdown and Count-up mode
+**Note: Some functionality to the `e` parameter, along with the entire `f` parameter, did not exist before v3.4.0**
+
 `a` refers to the identifier of the element in which you want it displayed.<br>
 `b` refers to the time you want it to count down/up to. This defaults to January 1, 2022. Format for this is the ISO 8601 date format. Please use UTC time as this function uses a timezone offset.<br>
 `c` refers to the mode which this function is in. Use `uf` for count-up, and `dt` for countdown. Defaults to `dt`<br>
