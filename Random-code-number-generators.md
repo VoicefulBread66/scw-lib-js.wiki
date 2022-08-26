@@ -21,7 +21,7 @@ The `gen_no(a, b, c)` function is unique from the others as it has a different s
 So, for example, `gen_no("A", 0, 10000)` would generate a number between 0 and 10000 and display the result in the element of id `A`.
 
 # Random code/number generator in scw-custom.lib.js
-The custom element used for this is `<scw-generator>`. It has to be closed with `</scw-generator>`. Functionality is the same as the relevant functions  in scw.lib.js, however, the `gen_no(a, b, c)` and `generate(a, b)` functions in scw.lib.js are merged into one element.
+The custom element used for this is `<scw-generate>`. It has to be closed with `</scw-generate>`. Functionality is the same as the relevant functions  in scw.lib.js, however, the `gen_no(a, b, c)` and `generate(a, b)` functions in scw.lib.js are merged into one element.
 
 ## Random code generator
 To specify the mode, use the `mode` attribute. (defaults to `16_16`)
