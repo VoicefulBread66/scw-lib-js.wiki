@@ -4,7 +4,7 @@
 There is 1 function in scw.lib.js relating to countdowns and count-ups, namely,
 `countdown (a, b, c, d, e, f)` which displays a countdown/count-up with #w #d #h #m #s, #d #h #m #s or #s.
 
-## Countdown and Count-up mode
+## Countdown and Count-up modes
 **Note: Some functionality to the `e` parameter, along with the entire `f` parameter, did not exist before v3.4.0**
 
 `a` refers to the identifier of the element in which you want it displayed.<br>
@@ -22,11 +22,32 @@ Time Between mode replaces the old timebtw(a, b, c, d, e, f) function. The funct
 `f`'s functionality has been disabled as its result would only display if the wrong syntax was used.<br>
 
 To use Time Between mode, use a `c` value which is a time in ISO 8601 format instead of the usual `"dt"` or `"uf"`. For example, you can use `countdown("A", "2000-01-01T00:00:00+00:00", "2020-01-01T00:00:00+00:00", "d", "d")` to display the time between 1 January, 2000, at 12am, and 1 January, 2020, at 12am, in decimal time, in the element which has the ID of `A`, with the format of #d #h #m #s.
+## v3.6.0 features
+The `g` and `h` parameters, along with the `count_down` function allowing users of scw.lib.js to use the `countdown` function without having to use every parameter, were added in v3.6.0<br>
+
+`g` is a boolean value (`true` or `false`) controlling whether the timezone offset should be used or not. Defaults to `true` in the `countdown` function, and `false` in the `count_down` function. Is always `true` regardless of user input in Time Between mode.<br>
+`h` allows users of scw.lib.js to specify a custom function which will run at the end of the countdown when `c` is equal to `"dt"`.<br>
+Sample (will only work in v3.6.0):
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://scwco.cf/scripts/scw.lib.min.js"></script>
+<script>
+function Test() {window.alert("Test.")}
+count_down({a:"A", b:"2020-01-01T00:00", f:"Test.", h:"Test()"})
+</script>
+</head>
+<body>
+<span id="A"></span>
+</body>
+</html>
+```
 
 # Countdowns and Count-ups in scw-custom.lib.js
 The custom element used for this is `<scw-countdown>`. It is has to be closed with `</scw-countdown>`. Functionality is very similar to the same function in scw.lib.js, with the very notable difference that there is no timezone offset in the scw-custom.lib.js version.
 
-## Countdown and Count-up mode
+## Countdown and Count-up modes
 To specify the time you want to count-up or countdown to, use the `time` attribute. This currently defaults to Jan 1, 2023 in countdown mode, and Jan 1, 2022 in count-up mode.<br>
 Countdown mode is the default mode. If you want to use count-up mode, add the attribute `mode="uf"` to the element.<br>
 To use decimal time, add the attribute `decimal` to the element.<br>
