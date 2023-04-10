@@ -1,5 +1,5 @@
 # Random code/number generators in scw.lib.js
-**Important information: 3 functions previously in this article have been merged into one. This article shows the new syntax. However, the old syntax still works.**<br>
+**Important information: 3 functions previously in this article were merged into one function in v3.3.0. This article shows the new syntax. However, the old syntax still works.**<br>
 
 There is 1 random code generator function, and 1 random number generator function.<br>
 ## Random code generator
