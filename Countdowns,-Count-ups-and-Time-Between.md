@@ -2,13 +2,13 @@
 **Important information: The syntax was changed in v3.3.0 and v3.5.0, however backwards compatibility is maintained (read: the old syntax still works). This article shows the new syntax.**
 
 There is 1 function in scw.lib.js relating to countdowns and count-ups, namely,
-`countdown (a, b, c, d, e, f, g, h)` which displays a countdown/count-up with #w #d #h #m #s, #d #h #m #s or #s.
+`countdown (a, b, c, d, e, f, g, h, i)` which displays a countdown/count-up with #w #d #h #m #s, #d #h #m #s or #s. This display can be customized using the `i` parameter in v3.7.0 and later versions.
 
 ## Countdown and Count-up modes
 **Note: Some functionality to the `e` parameter, along with the entire `f` parameter, did not exist before v3.4.0**
 
 `a` refers to the identifier of the element in which you want it displayed.<br>
-`b` refers to the time you want it to count down/up to. This defaults to January 1, 2022. Format for this is the ISO 8601 date format. Please use UTC time as this function uses a timezone offset.<br>
+`b` refers to the time you want it to count down/up to. This defaults to January 1, 2022. Format for this is the ISO 8601 date format. Please use UTC time as this function uses a timezone offset, unless the `h` parameter is set to `false`.<br>
 `c` refers to the mode which this function is in. Use `uf` for count-up, and `dt` for countdown. Defaults to `dt`<br>
 `d` refers to the unit of time used. Use `d` for decimal/metric time, and use `n` for normal time. Defaults to `n`.<br>
 `e` refers to whether the display format is in weeks `w`, days `d`, hours `h`, minutes `m`, or seconds `s`.<br>
@@ -23,9 +23,9 @@ Time Between mode replaces the old timebtw(a, b, c, d, e, f) function. The funct
 
 To use Time Between mode, use a `c` value which is a time in ISO 8601 format instead of the usual `"dt"` or `"uf"`. For example, you can use `countdown("A", "2000-01-01T00:00:00+00:00", "2020-01-01T00:00:00+00:00", "d", "d")` to display the time between 1 January, 2000, at 12am, and 1 January, 2020, at 12am, in decimal time, in the element which has the ID of `A`, with the format of #d #h #m #s.
 ## v3.6.0 features
-The `g` and `h` parameters, along with the `count_down` function allowing users of scw.lib.js to use the `countdown` function without having to use every parameter, were added in v3.6.0.<br>
+**The `g` and `h` parameters, along with the `count_down` function allowing users of scw.lib.js to use the `countdown` function without having to use every parameter, did not exist before v3.6.0.**
 
-`g` is a boolean value (`true` or `false`) controlling whether the timezone offset should be used or not. Defaults to `true` in the `countdown` function, and `false` in the `count_down` function. Is always `true` regardless of user input in Time Between mode.<br>
+`g` is a Boolean value (`true` or `false`) controlling whether the timezone offset should be used or not. Defaults to `true` in the `countdown` function, and `false` in the `count_down` function. Is always `true` regardless of user input in Time Between mode.<br>
 `h` allows users of scw.lib.js to specify a custom function which will run at the end of the countdown when `c` is equal to `"dt"`, should they choose to do so.<br>
 Sample (will only work in v3.6.0):
 ```html
@@ -43,6 +43,19 @@ count_down({a:"A", b:"2020-01-01T00:00", f:"Test.", g:false, h:"Test()"})
 </body>
 </html>
 ```
+## Customized displays
+**Note: This will not work in versions of scw.lib.js prior to v3.7.0**
+
+The default format for the countdown/count-up/time between display while active, assuming `e` is equal to `"w"`, is `#w #d #h #m #s`. The `i` parameter allows users to customize this, turning it into the form `[a]#[w]#[d]#[h]#[m]#[s]` if used. `i` is an Object with 6 optional parameters, all of which should be strings, and would be displayed in HTML using `document.getElementById(a).innerHTML`.
+
+`a` defaults to an empty string, and is displayed before the other countdown text.<br>
+`w` defaults to `"w "`, and is only displayed if `e` is equal to `"w"`.<br>
+`d` defaults to `"d "`, and is only displayed if `e` is equal to `"w"` or `"d"`.<br>
+`h` defaults to `"h "`, and is only displayed if `e` is equal to `"w"`, "d"` or `"h"`.<br>
+`m` defaults to `"m "`, and is only displayed if `e` is not equal to `"s"`.<br>
+`s` defaults to `"s"`, and is always displayed.
+
+For example, `count_down({a: "A", b: "2023-01-01T00:00Z", c:"2023-01-02T05:04:03Z", e: "d", i: {a:"Time Between:", d: "days"}})` would display `Time Between:1days5h 4m 3s`. You can also add HTML elements between the respective components of the display, for example `count_down({a: "A", b: "2023-01-01T00:00Z", c:"2023-01-02T05:04:03Z", e: "d", i: {a:'Time Between: <span class="class1">', d: "days</span>"}})`
 
 # Countdowns and Count-ups in scw-custom.lib.js
 The custom element used for this is `<scw-countdown>`. It is has to be closed with `</scw-countdown>`. Functionality is very similar to the equivalent function in scw.lib.js, with the very notable difference that there is no timezone offset in the scw-custom.lib.js version.
