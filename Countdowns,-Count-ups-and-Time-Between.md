@@ -51,11 +51,11 @@ The default format for the countdown/count-up/time between display while active,
 `a` defaults to an empty string, and is displayed before the other countdown text.<br>
 `w` defaults to `"w "`, and is only displayed if `e` is equal to `"w"`.<br>
 `d` defaults to `"d "`, and is only displayed if `e` is equal to `"w"` or `"d"`.<br>
-`h` defaults to `"h "`, and is only displayed if `e` is equal to `"w"`, "d"` or `"h"`.<br>
+`h` defaults to `"h "`, and is only displayed if `e` is equal to `"w"`, `"d"` or `"h"`.<br>
 `m` defaults to `"m "`, and is only displayed if `e` is not equal to `"s"`.<br>
 `s` defaults to `"s"`, and is always displayed.
 
-For example, `count_down({a: "A", b: "2023-01-01T00:00Z", c:"2023-01-02T05:04:03Z", e: "d", i: {a:"Time Between:", d: "days"}})` would display `Time Between:1days5h 4m 3s`. You can also add HTML elements between the respective components of the display, for example `count_down({a: "A", b: "2023-01-01T00:00Z", c:"2023-01-02T05:04:03Z", e: "d", i: {a:'Time Between: <span class="class1">', d: "days</span>"}})`
+For example, `count_down({a: "A", b: "2023-01-01T00:00Z", c:"2023-01-02T05:04:03Z", e: "d", i: {a:"Time Between:", d: "days"}})` would display `Time Between:1days5h 4m 3s`. You can also add HTML elements between the respective components of the display. For example, `count_down({a: "A", b: "2023-01-01T00:00Z", c:"2023-01-02T05:04:03Z", e: "d", i: {a:'Time Between:<span class="class1">', d: "days</span>"}})` would place `1days` in a `<span>` element with the class `class1`, which can then be styled in the HTML.
 
 # Countdowns and Count-ups in scw-custom.lib.js
 The custom element used for this is `<scw-countdown>`. It is has to be closed with `</scw-countdown>`. Functionality is very similar to the equivalent function in scw.lib.js, with the very notable difference that there is no timezone offset in the scw-custom.lib.js version.
