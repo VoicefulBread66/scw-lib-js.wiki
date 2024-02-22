@@ -46,7 +46,7 @@ count_down({a:"A", b:"2020-01-01T00:00", f:"Test.", g:false, h:"Test()"})
 ## Customized displays
 **Note: This will not work in versions of scw.lib.js prior to v3.7.0**
 
-The default format for the countdown/count-up/time between display while active, assuming `e` is equal to `"w"`, is `#w #d #h #m #s`. The `i` parameter allows users to customize this, turning it into the form `[a]#[w]#[d]#[h]#[m]#[s]` if used. `i` is an Object with 6 optional parameters, all of which should be strings, and would be displayed in HTML using `document.getElementById(a).innerHTML`.
+The default format for the countdown/count-up/time between display while active, assuming `e` is equal to `"w"`, is `#w #d #h #m #s`. The `i` parameter allows users to customize this, turning it into the form `[a]#[w]#[d]#[h]#[m]#[s]` if used. `i` is an Object with 6 optional parameters, all of which should be strings, and would be displayed using `document.getElementById(a).innerHTML`.
 
 `a` defaults to an empty string, and is displayed before the other countdown text.<br>
 `w` defaults to `"w "`, and is only displayed if `e` is equal to `"w"`.<br>
@@ -55,7 +55,7 @@ The default format for the countdown/count-up/time between display while active,
 `m` defaults to `"m "`, and is only displayed if `e` is not equal to `"s"`.<br>
 `s` defaults to `"s"`, and is always displayed.
 
-For example, `count_down({a: "A", b: "2023-01-01T00:00Z", c:"2023-01-02T05:04:03Z", e: "d", i: {a:"Time Between:", d: "days"}})` would display `Time Between:1days5h 4m 3s`. You can also add HTML elements between the respective components of the display. For example, `count_down({a: "A", b: "2023-01-01T00:00Z", c:"2023-01-02T05:04:03Z", e: "d", i: {a:'Time Between:<span class="class1">', d: "days</span>"}})` would place `1days` in a `<span>` element with the class `class1`, which can then be styled in the HTML.
+For example, `count_down({a: "A", b: "2023-01-01T00:00Z", c:"2023-01-02T05:04:03Z", e: "d", i: {a:"Time Between:", d: "days"}})` would display `Time Between:1days5h 4m 3s`. You can also add HTML elements between the respective components of the display. `count_down({a: "A", b: "2023-01-01T00:00Z", c:"2023-01-02T05:04:03Z", e: "d", i: {a:'Time Between:<span class="class1">', d: "days</span>"}})` would place `1days` in a `<span>` element with the class `class1`, which can then be styled using CSS.
 
 # Countdowns and Count-ups in scw-custom.lib.js
 The custom element used for this is `<scw-countdown>`. It is has to be closed with `</scw-countdown>`. Functionality is very similar to the equivalent function in scw.lib.js, with the very notable difference that there is no timezone offset in the scw-custom.lib.js version.
@@ -92,3 +92,17 @@ The earlier time can be specified by using the `start` attribute.<br>
 The later time can be specified by using the `end` attribute.<br>
 The `time` and `message` attributes do not work with the Time Between mode, but all the other attributes in Countdown and Count-up mode work in Time Between mode.<br><br>
 Example: `<scw-countdown mode="tb" start="2023-01-01T00:00" end="2024-01-01T00:00" decimal display="d"></scw-countdown>`
+
+## Customized displays
+**Note: This will not work in versions of scw-custom.lib.js prior to v1.2.0**
+
+The default format for the countdown/count-up/time between display while active, assuming `e` is equal to `"w"`, is `#w #d #h #m #s`. The `disp-a`, `disp-w`, `disp-d`, `disp-h`, `disp-m` and `disp-s` attributes allows users to customize this, turning it into the form `[a]#[w]#[d]#[h]#[m]#[s]`, where for example the `disp-a` attribute would set the value of `[a]`, and would be displayed using HTML.
+
+`a` defaults to an empty string, and is displayed before the other countdown text.<br>
+`w` defaults to `"w "`, and is only displayed if `e` is equal to `"w"`.<br>
+`d` defaults to `"d "`, and is only displayed if `e` is equal to `"w"` or `"d"`.<br>
+`h` defaults to `"h "`, and is only displayed if `e` is equal to `"w"`, `"d"` or `"h"`.<br>
+`m` defaults to `"m "`, and is only displayed if `e` is not equal to `"s"`.<br>
+`s` defaults to `"s"`, and is always displayed.
+
+For example, `<scw-countdown mode="tb" start="2023-01-01T00:00Z" end="2023-01-02T05:04:03Z" display="d" disp-a="Time Between:" disp-d="days"}})` would display `Time Between:1days5h 4m 3s`. You can also add HTML elements between the respective components of the display. `<scw-countdown mode="tb" start="2023-01-01T00:00Z" end="2023-01-02T05:04:03Z" display="d" disp-a="Time Between:<span class='class1'>" disp-d="days</span>"}})` would place `1days` in a `<span>` element with the class `class1`, which can then be styled using CSS.
