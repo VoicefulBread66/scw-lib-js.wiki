@@ -32,7 +32,7 @@ Sample (will only work in v3.6.0):
 <!DOCTYPE html>
 <html>
 <head>
-<script src="https://scwco.cf/scripts/scw.lib.min.js"></script>
+<script src="https://scwco.replit.app/scripts/scw.lib.min.js"></script>
 <script>
 function Test() {window.alert("Test.")}
 count_down({a:"A", b:"2020-01-01T00:00", f:"Test.", g:false, h:"Test()"})
@@ -74,7 +74,7 @@ Sample:
 <!DOCTYPE html>
 <html>
 <head>
-<script src="https://scwco.cf/scripts/scw-custom.lib.min.js"></script>
+<script src="https://scwco.replit.app/scripts/scw-custom.lib.min.js"></script>
 <script>
 function TestA() {alert("This is a test.")}
 </script>
